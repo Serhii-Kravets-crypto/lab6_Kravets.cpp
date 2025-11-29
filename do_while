@@ -1,0 +1,41 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+	//З клавіатури вводиться ціле число n. 
+	//Визначити, скільки разів у ньому зустрічається цифра a.
+    
+	long long n;
+	int a;
+	int count_a = 0;
+
+	cout << "Enter digit number (n): ";
+	cin >> n;
+	cout << "Enter a single digit number (a): ";
+	cin >> a;
+	do 
+	{
+		if (a < 0 || a > 9)
+		{
+			cout << "Error! You must enter single digit number.";
+			cin >> a;
+		}
+		else if (n == 0 && a == 0)
+		{
+			count_a = 1;
+			cout << count_a;
+		}
+		else 
+		{
+			int last_digit = n % 10;
+			if (a == last_digit)
+			{
+				count_a++;
+			}
+			n = n / 10;
+		}
+	
+	} while (n > 0);
+	cout << count_a << endl;
+}
